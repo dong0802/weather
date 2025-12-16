@@ -1,0 +1,82 @@
+<%- include('partials/header') %>
+
+    <article>
+        <!-- Main Current Weather -->
+        <div class="glass-panel weather-main animate-fade-in">
+            <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">
+                <%= weather.city %>, <%= weather.country %>
+            </h2>
+            <p style="margin-bottom: 2rem;">
+                <%= new Date().toLocaleDateString('en-US', { weekday: 'long' , day: 'numeric' , month: 'long' }) %>
+            </p>
+
+            <div class="flex-center" style="gap: 2rem; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div style="font-size: 6rem;">
+                        <%= weather.current.info.icon %>
+                    </div>
+                    <div style="font-size: 1.5rem; color: var(--text-secondary);">
+                        <%= weather.current.info.label %>
+                    </div>
+                </div>
+
+                <div class="temp-huge">
+                    <%= Math.round(weather.current.temperature_2m) %>°
+                </div>
+            </div>
+
+            <div class="grid-cards"
+                style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 1rem; margin-top: 3rem;">
+                <div class="weather-stat">
+                    <span>Feels Like</span>
+                    <span>
+                        <%= Math.round(weather.current.apparent_temperature) %>°
+                    </span>
+                </div>
+                <div class="weather-stat">
+                    <span>Humidity</span>
+                    <span>
+                        <%= weather.current.relative_humidity_2m %>%
+                    </span>
+                </div>
+                <div class="weather-stat">
+                    <span>Wind</span>
+                    <span>
+                        <%= weather.current.wind_speed_10m %> km/h
+                    </span>
+                </div>
+                <div class="weather-stat">
+                    <span>Precipitation</span>
+                    <span>
+                        <%= weather.current.precipitation %> mm
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Forecast -->
+        <h3 style="margin-top: 3rem; font-size: 1.5rem; margin-bottom: 1.5rem;">7-Day Forecast</h3>
+        <div class="grid-cards">
+            <% weather.daily.forEach(function(day) { %>
+                <div class="glass-panel forecast-item">
+                    <div class="forecast-date">
+                        <%= new Date(day.date).toLocaleDateString('en-US', { weekday: 'short' , month: 'short' ,
+                            day: 'numeric' }) %>
+                    </div>
+                    <div style="font-size: 2.5rem;">
+                        <%= day.info.icon %>
+                    </div>
+                    <div style="font-size: 0.9rem; text-align: center; height: 30px;">
+                        <%= day.info.label %>
+                    </div>
+                    <div class="forecast-temp">
+                        <%= Math.round(day.max) %>° / <span style="color: var(--text-secondary);">
+                                <%= Math.round(day.min) %>°
+                            </span>
+                    </div>
+                </div>
+                <% }); %>
+        </div>
+    </article>
+
+    <%- include('partials/footer') %>

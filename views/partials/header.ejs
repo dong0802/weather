@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= typeof title !=='undefined' ? title : 'SkyCast' %>
+    </title>
+    <meta name="description"
+        content="Accurate, real-time weather forecasts including temperature, humidity, wind speed, and daily outlooks. Designed for speed and reliability.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <main class="container">
+        <header style="text-align: center; margin-bottom: 3rem;">
+            <a href="/" style="text-decoration: none;">
+                <h1>SkyCast</h1>
+            </a>
+            <p>Premium Real-time Weather Forecast</p>
+        </header>
+
+        <!-- Shared Search Bar for all pages -->
+        <section class="search-container">
+            <form action="/search" method="POST">
+                <input type="text" name="city" class="search-input" placeholder="Search city (e.g., Hanoi, Tokyo...)"
+                    required />
+                <button type="submit" class="btn-primary">Search</button>
+            </form>
+        </section>
+
+        <!-- Header content ends here, specific page content follows -->

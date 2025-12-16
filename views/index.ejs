@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+    <% if (error) { %>
+        <div class="glass-panel alert-error" style="max-width: 600px; margin: 0 auto;">
+            ⚠️ <%= error %>
+        </div>
+        <% } %>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <div class="glass-panel" style="display: inline-block; text-align: left; max-width: 600px;">
+                    <h2>Welcome to SkyCast</h2>
+                    <p>Enter a city name above to get the latest weather forecast.</p>
+                    <br>
+                    <p>This application follows Google's 2025 SEO & Quality Guidelines:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem; color: var(--text-secondary);">
+                        <li>Fast & Responsive Design</li>
+                        <li>Zero Cumulative Layout Shift</li>
+                        <li>High-Quality Data Sources (E-E-A-T)</li>
+                        <li>Accessible to all users</li>
+                    </ul>
+                </div>
+            </div>
+
+            <%- include('partials/footer') %>

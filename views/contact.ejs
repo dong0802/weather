@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+    <div class="glass-panel" style="max-width: 600px; margin: 0 auto;">
+        <p style="margin-bottom: 2rem; text-align: center;">
+            We'd love to hear from you. Please fill out the form below or email us directly.
+        </p>
+
+        <form style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem;">Name</label>
+                <input type="text" class="search-input" style="width: 100%;" placeholder="Your Name" />
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem;">Email</label>
+                <input type="email" class="search-input" style="width: 100%;" placeholder="your@email.com" />
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem;">Message</label>
+                <textarea class="search-input" style="width: 100%; height: 150px; border-radius: 1rem;"
+                    placeholder="How can we help?"></textarea>
+            </div>
+            <button type="button" class="btn-primary" style="position: static; width: 100%; padding: 1rem;">Send
+                Message</button>
+        </form>
+
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="/" style="color: var(--accent-color);">Back to Home</a>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
